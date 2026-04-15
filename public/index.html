@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexTech | Premium Electronics</title>
+    <meta name="description" content="Shop the latest in premium consumer electronics at NexTech.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- ── E-COMMERCE LANDING ────────────────────────────────── -->
+    <header class="header">
+        <div class="container nav-row">
+            <div class="logo">Nex<span>Tech</span></div>
+            <nav class="main-nav">
+                <a href="#">Store</a>
+                <a href="#">Mac</a>
+                <a href="#">iPad</a>
+                <a href="#">iPhone</a>
+                <a href="#">Support</a>
+            </nav>
+            <div class="nav-icons">
+                <i data-lucide="search"></i>
+                <i data-lucide="shopping-bag"></i>
+                <div class="user-profile-head">
+                    <img id="header-user-avatar" src="https://ui-avatars.com/api/?name=Guest+User&background=7c6dfa&color=fff" alt="User">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="store-page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="badge">New Release</span>
+                    <h1>Experience sound like <br>never before.</h1>
+                    <p>Introducing the Bose QuietComfort Ultra—engineered for pure immersion.</p>
+                    <div class="hero-btns">
+                        <button class="btn btn-primary">Buy Now</button>
+                        <button class="btn btn-outline">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section class="products-section container">
+            <div class="section-head">
+                <h2>Featured Products</h2>
+            </div>
+            <div class="products-grid">
+                <!-- I'll use segments of the generated grid image -->
+                <div class="product-card">
+                    <div class="p-img"><img src="ecommerce_products_set_1776271573503.png" style="object-position: 0 0;" alt="Prod"></div>
+                    <div class="p-info">
+                        <h3>Apple Watch Ultra 2</h3>
+                        <p>$799</p>
+                        <button class="add-to-cart">Add to Bag</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="p-img"><img src="ecommerce_products_set_1776271573503.png" style="object-position: -25% 0;" alt="Prod"></div>
+                    <div class="p-info">
+                        <h3>Sony WH-1000XM5</h3>
+                        <p>$399</p>
+                        <button class="add-to-cart">Add to Bag</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="p-img"><img src="ecommerce_products_set_1776271573503.png" style="object-position: -50% 0;" alt="Prod"></div>
+                    <div class="p-info">
+                        <h3>MacBook Air M3</h3>
+                        <p>$1099</p>
+                        <button class="add-to-cart">Add to Bag</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="p-img"><img src="ecommerce_products_set_1776271573503.png" style="object-position: -75% 0;" alt="Prod"></div>
+                    <div class="p-info">
+                        <h3>Pixel Watch 2</h3>
+                        <p>$349</p>
+                        <button class="add-to-cart">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ── CHAT WIDGET ───────────────────────────────────────── -->
+    <div id="chat-widget" class="widget-closed">
+        <!-- Launcher Bubble -->
+        <button id="chat-launcher" class="launcher">
+            <i data-lucide="message-circle" class="icon-open"></i>
+            <i data-lucide="x" class="icon-close hidden"></i>
+        </button>
+
+        <!-- Chat Container (The actual bot) -->
+        <div id="chat-window" class="chat-window hidden">
+            <div class="chat-header">
+                <div class="agent-avatar-box">
+                    <img id="agent-icon" src="logo.png" alt="AI">
+                    <div class="status-indicator"></div>
+                </div>
+                <div class="header-text">
+                    <strong>NexTech Support</strong>
+                    <p>AI Assistant is online</p>
+                </div>
+            </div>
+
+            <div id="chat-messages" class="messages-area">
+                <!-- Messages populate here -->
+            </div>
+
+            <div id="typing-indicator" class="typing hidden">
+                <span></span><span></span><span></span>
+            </div>
+
+            <div class="chat-input-box">
+                <div id="handoff-prompt" class="handoff-mini hidden">
+                    <p>Need human help? <span id="btn-unresolved">Connect Agent</span></p>
+                </div>
+                <form id="chat-form">
+                    <input type="text" id="user-input" placeholder="Ask about product or order..." autocomplete="off">
+                    <button type="submit" id="send-btn"><i data-lucide="send"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── ADMIN SCREEN (Separate Section, but we keep it available) ── -->
+    <section id="admin-screen" class="screen hidden" style="position:fixed; inset:0; z-index:9999; background: var(--bg);">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="logo.png" alt="Logo">
+                <span>Admin Dashboard</span>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" id="back-to-store"><i data-lucide="shopping-cart"></i> Switch to Store</button>
+            </nav>
+            <div id="tickets-container" class="admin-tickets-list"></div>
+        </aside>
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <h2>Active Conversations</h2>
+                <div class="admin-stats">
+                    Active: <span id="stat-active">0</span> | Resolved: <span id="stat-resolved">0</span>
+                </div>
+            </header>
+            <div class="admin-body">
+                <div id="active-ticket-chat" class="admin-chat-view">
+                    <div class="empty-state">Select a chat to respond</div>
+                </div>
+                <form id="admin-chat-form" class="admin-input hidden">
+                    <input type="text" id="admin-input" placeholder="Type response...">
+                    <button type="submit"><i data-lucide="send"></i></button>
+                </form>
+            </div>
+        </main>
+    </section>
+
+    <!-- ── AUTH HIDDEN (Simulating already logged in) ──────────────── -->
+    <div id="login-screen" class="hidden">
+        <!-- Kept for compatibility but not used for users -->
+        <button id="google-login-btn"></button>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexTech | Open Agent Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { background: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .admin-layout { display: flex; height: 100vh; overflow: hidden; }
+        .admin-sidebar { width: 300px; background: #1e293b; border-right: 1px solid #334155; display: flex; flex-direction: column; padding: 24px; }
+        .admin-sidebar h1 { font-family: 'Outfit'; color: #38bdf8; margin-bottom: 30px; display: flex; align-items: center; gap: 10px; }
+        .queue-section { flex: 1; overflow-y: auto; }
+        .ticket-card { background: #334155; padding: 16px; border-radius: 12px; margin-bottom: 12px; cursor: pointer; border: 2px solid transparent; transition: 0.2s; }
+        .ticket-card:hover { border-color: #38bdf8; }
+        .ticket-card.active { border-color: #38bdf8; background: rgba(56, 189, 248, 0.1); }
+        .ticket-card strong { display: block; font-size: 0.9rem; }
+        .ticket-card p { font-size: 0.75rem; color: #94a3b8; margin-top: 4px; }
+        .admin-main { flex: 1; display: flex; flex-direction: column; }
+        .admin-header { background: #1e293b; padding: 20px 40px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
+        .chat-area { flex: 1; padding: 40px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .msg { max-width: 70%; padding: 12px 16px; border-radius: 12px; font-size: 0.9rem; }
+        .msg-user { background: #334155; align-self: flex-start; }
+        .msg-agent { background: #38bdf8; color: #012; align-self: flex-end; font-weight: 500; }
+        .admin-controls { padding: 20px 40px; background: #1e293b; border-top: 1px solid #334155; }
+        .input-row { display: flex; gap: 15px; }
+        .input-row input { flex: 1; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; color: #fff; outline: none; }
+        .btn-send { background: #38bdf8; color: #012; border: none; padding: 0 25px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+        .btn-resolve { background: #10b981; color: white; border: none; padding: 0 15px; border-radius: 8px; cursor: pointer; }
+        .badge-waiting { background: #f59e0b; color: white; padding: 2px 6px; border-radius: 4px; font-size: 0.6rem; }
+        .hidden { display: none !important; }
+        
+        /* Summary Card Styling */
+        #summary-card {
+            margin: 20px 40px -20px;
+            padding: 16px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 12px;
+            animation: slideIn 0.4s ease;
+        }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <h1><i data-lucide="zap"></i> Direct Control</h1>
+            <div class="queue-section">
+                <p style="font-size: 0.7rem; color: #64748b; text-transform: uppercase; margin-bottom: 15px;">Live Queue</p>
+                <div id="tickets-container"></div>
+            </div>
+            <div style="padding-top: 20px; border-top: 1px solid #334155;">
+                <p style="font-size: 0.8rem; color: #38bdf8;">● Live Link Active</p>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <div>
+                    <h2 id="active-user-name">Ready for Interaction</h2>
+                    <p id="active-user-status" style="font-size: 0.8rem; color: #94a3b8;">Select a chat</p>
+                </div>
+                <div style="text-align: right;">
+                    <span id="stat-active" style="font-size: 1.2rem; font-weight: 700; color: #38bdf8;">0</span>
+                    <p style="font-size: 0.7rem; color: #64748b;">Active Tickets</p>
+                </div>
+            </header>
+
+            <!-- Context Summary Area -->
+            <div id="summary-card" class="hidden">
+                <p style="font-size: 0.75rem; text-transform: uppercase; color: #38bdf8; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                    <i data-lucide="sparkles" style="width: 14px;"></i> AI Context Summary
+                </p>
+                <p id="chat-summary-text" style="font-size: 0.9rem; color: #f8fafc; line-height: 1.5; font-style: italic;"></p>
+            </div>
+
+            <div id="chat-window" class="chat-area">
+                <div style="text-align: center; color: #475569; margin-top: 100px;">
+                    <i data-lucide="inbox" style="width: 48px; height: 48px; opacity: 0.5;"></i>
+                    <p>Conversations requesting help will appear here.</p>
+                </div>
+            </div>
+
+            <div id="reply-box" class="admin-controls hidden">
+                <form id="reply-form" class="input-row">
+                    <input type="text" id="reply-input" placeholder="Type your first response..." autocomplete="off">
+                    <button type="submit" class="btn-send">Send</button>
+                    <button type="button" id="btn-resolve" class="btn-resolve"><i data-lucide="check"></i></button>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
